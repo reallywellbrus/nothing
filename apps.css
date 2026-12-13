@@ -428,7 +428,7 @@ body.soft .letter.found {
 
 .lede.is-truth .lede__small {
   color: var(--accent-strong);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 body.soft .grain {

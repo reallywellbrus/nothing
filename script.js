@@ -2548,7 +2548,7 @@ function openRoom() {
     body: `
       <p class="app-lede">Внутри нет ничего. Но если посветить, кое-что может найтись.</p>
       <div class="room-scene" id="roomScene">
-        <img class="room-scene__cat" src="assets/cat-3.jpg" alt="Кот в тёмной комнате">
+        <img class="room-scene__cat" src="${CATS[0].img}" alt="Кот в тёмной комнате">
         <div class="room-scene__dark" id="roomDark"></div>
         <span class="room-scene__hint">водите фонариком</span>
       </div>
@@ -3115,6 +3115,11 @@ updateHud();
 updateThemeChrome();
 setSound(true);
 updateAudioUi();
+
+$$('[data-final-cat]').forEach((image) => {
+  const cat = CATS.find((item) => item.num === Number(image.dataset.finalCat));
+  if (cat) image.src = cat.img;
+});
 
 console.info(
   '%cБН · 000-Н%c\nЕсли вы это читаете, вы уже часть дела.\nНичего не происходит без нас.',
