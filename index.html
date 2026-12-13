@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ede4">
+  <meta name="description" content="Здесь ничего нету — но каждый секрет что-то делает. Бюро Н, дело № 000-Н, 28 аномалий, Брусника и Барбарис.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Здесь ничего нету">
+  <meta property="og:description" content="28 секретов, и каждый что-то делает. Бюро Н, Брусника, Барбарис, погода, карта и одна очень убедительная табличка.">
+  <meta property="og:image" content="assets/cat-2.jpg">
+  <title>Здесь ничего нету</title>
+  <!-- БН-000-Н. Табличка установлена по протоколу «Тишина». -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="apps.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__blob ambient__blob--one"></span>
+    <span class="ambient__blob ambient__blob--two"></span>
+    <span class="ambient__blob ambient__blob--three"></span>
+    <div class="night-sky" id="nightSky"></div>
+  </div>
+
+  <header class="hud">
+    <button class="counter" id="counterBtn" type="button" data-secret="counter" aria-label="Найдено секретов: 0 из 28. Нажмите, чтобы проверить счётчик.">
+      <span class="counter__eye" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.6-6.2 9.5-6.2S21.5 12 21.5 12s-3.6 6.2-9.5 6.2S2.5 12 2.5 12Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+      </span>
+      <span class="counter__text" id="counterText">0 / 28</span>
+    </button>
+
+    <div class="hud__actions">
+      <button class="hud-btn hud-btn--archive" id="archiveBtn" type="button" aria-label="Открыть архив Бюро Н">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5h6l2 2h10v9H3v-11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 11h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="hud-btn__label">архив</span>
+        <span class="hud-btn__dot" id="archiveDot" aria-hidden="true"></span>
+      </button>
+      <button class="hud-btn hud-btn--hint" id="hintBtn" type="button" aria-label="Показать подсказку">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.7 5.7l1.6 1.6M16.7 16.7l1.6 1.6M18.3 5.7l-1.6 1.6M7.3 16.7l-1.6 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="3.1" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>подсказка</span>
+      </button>
+      <button class="hud-btn hud-btn--sound" id="soundBtn" type="button" aria-pressed="true" aria-label="Выключить звук">
+        <svg class="icon-sound" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.2h3.1L12 5.4v13.2l-4.9-3.8H4V9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path class="sound-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.7 7.7 0 0 1 0 10.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="sound-cross" d="m15.5 9.5 5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+  <main class="stage" id="main" tabindex="-1">
+    <button class="hotspot hotspot--star" type="button" data-secret="star" aria-label="Одинокая звезда">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1.2 9.6 8.4 16.8 18 18-9.6 1.2-16.8 8.4-18 18-1.2-9.6-8.4-16.8-18-18C11.6 18.8 18.8 11.6 20 2Z" fill="currentColor"/></svg>
+    </button>
+
+    <button class="hotspot hotspot--whiskers" type="button" data-secret="whiskers" aria-label="Едва заметные усы">
+      <svg viewBox="0 0 110 86" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M4 24c24 0 42 3 65 10M2 43c25-2 48 1 70 10M8 63c22-5 44-3 63 6"/>
+        <path d="M84 20c3 4 5 9 5 14 0 10-5 18-13 23" opacity=".55"/>
+      </svg>
+    </button>
+
+    <button class="hotspot hotspot--speaker" type="button" data-secret="audio" aria-label="Тихий динамик">
+      <svg viewBox="0 0 34 54" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M8 20H4v14h4l8 6V14l-8 6Z"/>
+        <path d="M20 20c3 3 3 11 0 14M25 15c6 6 6 18 0 24"/>
+      </svg>
+    </button>
+
+    <button class="hotspot hotspot--paw" type="button" data-secret="paw" aria-label="Кошачий след">
+      <svg viewBox="0 0 64 72" aria-hidden="true" fill="currentColor">
+        <ellipse cx="32" cy="47" rx="16" ry="13"/>
+        <ellipse cx="14" cy="28" rx="6.3" ry="8.2" transform="rotate(-22 14 28)"/>
+        <ellipse cx="27" cy="19" rx="6.3" ry="8.6" transform="rotate(-7 27 19)"/>
+        <ellipse cx="41" cy="19" rx="6.3" ry="8.6" transform="rotate(8 41 19)"/>
+        <ellipse cx="53" cy="29" rx="6.1" ry="8" transform="rotate(23 53 29)"/>
+      </svg>
+    </button>
+
+    <button class="hotspot hotspot--fish" type="button" data-secret="fish" aria-label="Рыбья косточка">
+      <svg viewBox="0 0 104 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M7 25h70M77 25l19-14v28L77 25Z"/>
+        <path d="M20 15v20M32 13v24M44 14v22M56 16v18"/>
+        <circle cx="9" cy="25" r="4"/>
+      </svg>
+    </button>
+
+    <button class="hotspot hotspot--keyhole" type="button" data-secret="keyhole" aria-label="Замок без двери">
+      <svg viewBox="0 0 34 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="17" cy="14" r="7.5"/>
+        <path d="M13.5 20.5 11 39h12l-2.5-18.5" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <button class="hotspot hotspot--key" type="button" data-secret="typed" aria-label="Клавиша «кот»">
+      <span>кот</span>
+    </button>
+
+    <div class="stage__inner">
+      <div class="meta" aria-hidden="true">
+        <span>дело № 000-Н</span>
+        <span class="meta__rule"></span>
+        <span>Бюро Н · гриф: пустота</span>
+      </div>
+
+      <div class="hero">
+        <h1 class="headline" aria-label="Здесь ничего нету">
+          <span class="headline__line">
+            <button class="letter" type="button" data-secret="l1" aria-label="Буква З">З</button><button class="letter" type="button" data-secret="l2" aria-label="Буква Д">Д</button><button class="letter" type="button" data-secret="l3" aria-label="Буква Е">Е</button><button class="letter" type="button" data-secret="l4" aria-label="Буква С">С</button><button class="letter" type="button" data-secret="l5" aria-label="Мягкий знак">Ь</button>
+          </span>
+          <span class="headline__line">
+            <button class="letter" type="button" data-secret="l6" aria-label="Буква Н">Н</button><button class="letter" type="button" data-secret="l7" aria-label="Буква И">И</button><button class="letter" type="button" data-secret="l8" aria-label="Буква Ч">Ч</button><button class="letter" type="button" data-secret="l9" aria-label="Буква Е">Е</button><button class="letter" type="button" data-secret="l10" aria-label="Буква Г">Г</button><button class="letter" type="button" data-secret="l11" aria-label="Буква О">О</button>
+          </span>
+          <span class="headline__line">
+            <button class="letter" type="button" data-secret="l12" aria-label="Буква Н">Н</button><button class="letter" type="button" data-secret="l13" aria-label="Буква Е">Е</button><button class="letter" type="button" data-secret="l14" aria-label="Буква Т">Т</button><button class="letter" type="button" data-secret="l15" aria-label="Буква У">У</button><button class="secret-dot" type="button" data-secret="dot" aria-label="Точка"><span></span></button>
+          </span>
+        </h1>
+
+        <p class="lede" id="lede">
+          И это, разумеется, <button class="inline-secret" type="button" data-secret="label">табличка</button> <span id="lieWord">врёт</span>.<br>
+          <span class="lede__small" id="ledeSmall">Тут нечего искать. Совсем.</span>
+        </p>
+      </div>
+
+      <p class="note" aria-hidden="true">
+        <span class="note__paw">●</span>
+        Бюро Н · отдел по охране ничего · работает круглосуточно
+      </p>
+    </div>
+
+    <div class="polaroids" id="polaroids" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__left">
+      <button class="footer__percent" id="percentBtn" type="button" data-secret="percent" aria-label="Найдено 0 процентов. Нажмите, чтобы проверить.">
+        <span id="percentText">осмотрено 0%</span>
+      </button>
+      <span class="footer__dot" aria-hidden="true">·</span>
+      <button class="switch" id="nightBtn" type="button" data-secret="night" aria-pressed="false">
+        <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+        <span>не нажимать</span>
+      </button>
+    </div>
+    <div class="footer__right" aria-hidden="true">
+      <span>нажмите — и посмотрите, что будет</span>
+      <span class="footer__arrow">→</span>
+    </div>
+  </footer>
+
+  <div class="mode-bar" id="modeBar" aria-live="polite"></div>
+
+  <aside class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast__head">
+      <span class="toast__kicker" id="toastKicker">секрет найден</span>
+      <span class="toast__count" id="toastCount">1 / 28</span>
+    </div>
+    <h2 class="toast__title" id="toastTitle"></h2>
+    <p class="toast__text" id="toastText"></p>
+    <span class="toast__timer" aria-hidden="true"></span>
+  </aside>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__scrim" data-close-modal></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-close-modal aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <section class="final" id="final" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+    <div class="final__confetti" id="confetti" aria-hidden="true"></div>
+    <div class="final__inner">
+      <div class="final__stamp" aria-hidden="true">БН<br>000-Н<br>28</div>
+      <p class="final__kicker">Бюро Н · инвентаризация завершена</p>
+      <h2 class="final__title" id="finalTitle">ТЕПЕРЬ ЗДЕСЬ<br><span>ЕСТЬ ВСЁ.</span></h2>
+      <p class="final__lede">28 секретов, и каждый что-то делает. Брусника, Барбарис и одна очень убедительная табличка.</p>
+      <div class="final__photos" aria-hidden="true">
+        <img src="assets/cat-2.jpg" alt="">
+        <img src="assets/cat-1.jpg" alt="">
+        <img src="assets/cat-3.jpg" alt="">
+      </div>
+      <p class="final__thanks">Спасибо, что не поверили надписи.</p>
+      <p class="final__clearance">Допуск повышен: смотритель объекта 000 · БН-28</p>
+      <div class="final__actions">
+        <button class="btn btn--primary" id="againBtn" type="button">Спрятать всё обратно</button>
+        <button class="btn btn--ghost" id="stayBtn" type="button">Остаться в пустоте</button>
+      </div>
+    </div>
+  </section>
+
+  <audio id="secretAudio" src="assets/secret.mp3" preload="metadata"></audio>
+
+  <!-- Если вы нашли этот комментарий, не сообщайте Бюро. -->
+  <script src="script.js"></script>
+</body>
+</html>
